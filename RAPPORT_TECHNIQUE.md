@@ -1,9 +1,9 @@
 # Rapport technique — Pipeline MLOps de prédiction du churn
 
-**Étudiant :** Montassar  
+**Étudiant :** Montassar Zouaghi  
 **Module :** MLOps  
 **Sujet :** Projet 1 — Pipeline MLOps pour un modèle de scoring  
-**Date :** à compléter
+**Date de rédaction :** 30 novembre 2026
 
 ## 1. Contexte et objectif
 

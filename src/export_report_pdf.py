@@ -78,6 +78,8 @@ def main():
             flush()
         else:
             paragraph.append(line)
+            if lines[i].endswith("  "):
+                flush()
         i += 1
     flush()
     output = ROOT / "Rapport_technique_MLOps.pdf"
