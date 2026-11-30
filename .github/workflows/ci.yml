@@ -12,4 +12,14 @@ jobs:
       - run: python src/download_data.py
       - run: python src/train.py
       - run: python -m pytest -q
+      - run: docker build -t churn-api .
+      - name: Tester l'API dans Docker
+        run: |
+          docker run -d --rm --name churn-ci -p 8000:8000 churn-api
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/health > /dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS -X POST http://localhost:8000/predict -H 'Content-Type: application/json' -d '{"tenure":12,"MonthlyCharges":70,"Contract":"Month-to-month","InternetService":"DSL"}'
+          docker stop churn-ci
 
