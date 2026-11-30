@@ -9,5 +9,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
+      - run: python src/download_data.py
+      - run: python src/train.py
       - run: python -m pytest -q
 

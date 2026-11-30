@@ -20,7 +20,7 @@ Ouvrir http://127.0.0.1:8000/docs puis tester `/predict` avec :
 
 ## Versionnement des données
 
-Le dépôt Git et DVC sont initialisés localement et `data/churn.csv.dvc` décrit les données. Ajouter les fichiers DVC et le code à Git. Configurer un stockage distant DVC avant de partager les données avec `dvc push` ; un autre utilisateur pourra les récupérer avec `dvc pull`. Le téléchargement direct est aussi possible avec le script fourni.
+Le fichier `data/churn.csv.dvc` décrit la version des données. Le script de téléchargement vérifie son empreinte avant de l'enregistrer ; il ne remplace pas le fichier existant si la source a changé. Un stockage distant DVC reste nécessaire pour partager le cache via `dvc push` et `dvc pull`.
 
 ## Suivi, tests et démonstration
 
@@ -29,6 +29,7 @@ Le dépôt Git et DVC sont initialisés localement et `data/churn.csv.dvc` décr
 - `python src/monitor.py --logs` : compare les prédictions enregistrées par l'API à la référence après au moins 30 requêtes ; interpréter prudemment les petits échantillons.
 - `python src/export_results.py` : exporte les expériences MLflow en CSV dans `preuves/`.
 - `python -m pytest -q` : tests de l'API.
+- La CI télécharge les données vérifiées, entraîne le modèle et teste notamment 30 prédictions suivies d'un rapport de monitoring ; le test d'intégration est ignoré si le modèle n'a pas encore été entraîné localement.
 - Après entraînement : `docker build -t churn-api .` puis `docker run -p 8000:8000 churn-api`.
 
 Les prédictions sont enregistrées dans `reports/predictions.csv`. Dans Docker, utiliser un volume pour conserver ces logs. Le suivi local et les fichiers générés ne sont pas envoyés automatiquement sur GitHub. Ce projet pédagogique ne dispose pas de vérités terrain en production : il mesure une dérive de données simulée, pas une baisse réelle des performances.
