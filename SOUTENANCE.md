@@ -34,5 +34,5 @@ Dans un second terminal, lancer `uvicorn api.main:app --reload`, puis ouvrir `ht
 
 **À quoi servent Git, DVC et MLflow ?** Git suit le code et les métadonnées ; DVC identifie la version des données et peut les synchroniser vers un stockage configuré ; MLflow conserve les expériences et les versions de modèles.
 
-**Que manque-t-il pour une vraie production ?** Des tests plus complets, un stockage partagé, une API sécurisée, des données réellement collectées, des étiquettes différées et un monitoring automatisé. La CI distante doit aussi être vérifiée.
+**Que manque-t-il pour une vraie production ?** Des tests plus complets, un stockage partagé, une API sécurisée, des données réellement collectées, des étiquettes différées et un monitoring automatisé. La CI a exécuté les quatre tests sur GitHub, mais n'entraîne pas encore le vrai modèle.
 

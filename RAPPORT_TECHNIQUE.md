@@ -17,7 +17,7 @@ Le projet utilise le jeu public IBM Telco Customer Churn, téléchargé par `src
 
 Pour garder une API simple à expliquer et à utiliser, quatre variables sont retenues : l'ancienneté du client (`tenure`), le montant mensuel (`MonthlyCharges`), le type de contrat (`Contract`) et le type d'accès Internet (`InternetService`). Dans ce jeu de données, ces quatre colonnes ne comportent pas de valeur manquante. Le pipeline prévoit néanmoins une imputation pour gérer d'éventuelles valeurs manquantes lors d'autres entraînements. Les identifiants clients ne sont pas utilisés.
 
-Le fichier est suivi avec DVC : `data/churn.csv.dvc` stocke son empreinte et sa taille, tandis que les données sont conservées dans le cache local DVC. Un stockage distant doit encore être choisi et configuré pour partager ce cache entre machines. Git suit le code et le fichier de métadonnées DVC ; aucun dépôt distant n'a encore été configuré.
+Le fichier est suivi avec DVC : `data/churn.csv.dvc` stocke son empreinte et sa taille, tandis que les données sont conservées dans le cache local DVC. Un stockage distant doit encore être choisi et configuré pour partager ce cache entre machines ; le script de téléchargement permet aussi de récupérer les données. Le dépôt GitHub public suit le code et le fichier de métadonnées DVC : https://github.com/montassar1234/projet-mlops-churn.
 
 Source : https://github.com/IBM/telco-customer-churn-on-icp4d/tree/master/data
 
@@ -73,9 +73,9 @@ L'export `preuves/experiences_mlflow.csv` fournit les identifiants, paramètres 
 
 L'API propose `GET /health` et `POST /predict`. Une requête de prédiction contient les quatre variables retenues. Pydantic vérifie les champs, les valeurs numériques et les catégories autorisées ; une entrée invalide renvoie une erreur HTTP 422. Si le fichier modèle est absent, l'API renvoie une erreur 503. La réponse contient la classe prédite et la probabilité estimée. Chaque prédiction valide est journalisée avec son horodatage et ses caractéristiques dans `reports/predictions.csv`.
 
-Une requête locale avec 12 mois d'ancienneté, 70 de charges mensuelles, un contrat mensuel et la fibre a retourné une réponse HTTP 200 lors d'un test. Quatre tests automatisés vérifient l'endpoint de santé, le rejet d'une entrée invalide, l'absence de modèle et une prédiction avec journalisation à l'aide d'un faux modèle. Ils passent localement ; la CI distante et une prédiction avec le vrai modèle dans cette CI restent à vérifier.
+Une requête locale avec 12 mois d'ancienneté, 70 de charges mensuelles, un contrat mensuel et la fibre a retourné une réponse HTTP 200 lors d'un test. Quatre tests automatisés vérifient l'endpoint de santé, le rejet d'une entrée invalide, l'absence de modèle et une prédiction avec journalisation à l'aide d'un faux modèle. Ils passent localement et dans GitHub Actions. Une prédiction avec le vrai modèle dans la CI reste à ajouter.
 
-Le Dockerfile décrit une image Python et lance Uvicorn. Il faut d'abord entraîner le modèle afin que le dossier `models/` existe au moment de la construction. L'image a été construite et une prédiction a été obtenue dans un conteneur local : HTTP 200, classe 1 et probabilité 0,608 pour l'exemple ci-dessus. Un volume Docker est nécessaire pour conserver les logs après suppression du conteneur. Le workflow GitHub Actions est présent, mais son exécution sur GitHub n'a pas encore été vérifiée.
+Le Dockerfile décrit une image Python et lance Uvicorn. Il faut d'abord entraîner le modèle afin que le dossier `models/` existe au moment de la construction. L'image a été construite et une prédiction a été obtenue dans un conteneur local : HTTP 200, classe 1 et probabilité 0,608 pour l'exemple ci-dessus. Un volume Docker est nécessaire pour conserver les logs après suppression du conteneur. Le workflow GitHub Actions a exécuté les tests avec succès sur une machine distante.
 
 ## 7. Monitoring et dérive
 
@@ -93,5 +93,5 @@ Les principales limites sont la sélection de quatre variables seulement, l'abse
 
 ## 9. Conclusion
 
-Le projet démontre un cycle MLOps pédagogique : version des données, entraînement reproductible, comparaison et suivi des modèles, exposition par API et simulation de dérive. La partie locale et le conteneur ont été exécutés et le modèle a été évalué sur un jeu de test séparé. L'exécution distante de la CI et le partage des données restent à finaliser avant de considérer l'ensemble des livrables comme vérifiés.
+Le projet démontre un cycle MLOps pédagogique : version des données, entraînement reproductible, comparaison et suivi des modèles, exposition par API et simulation de dérive. La partie locale, le conteneur et la CI ont été exécutés, et le modèle a été évalué sur un jeu de test séparé. Un stockage DVC partagé et le monitoring automatisé restent des améliorations possibles.
 
