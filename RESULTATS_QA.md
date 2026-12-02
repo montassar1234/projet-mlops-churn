@@ -7,7 +7,7 @@
 - GitHub Actions : téléchargement vérifié, entraînement, 15 tests, construction Docker et prédiction dans le conteneur réussissent sur Linux. [Voir l'exécution](https://github.com/montassar1234/projet-mlops-churn/actions/runs/46524178473).
 - DVC : `dvc status` confirme que les données locales suivies sont à jour.
 - Réentraînement dans un dossier temporaire indépendant : deux modèles entraînés, modèle retenu enregistré dans MLflow, F1 test 0,5295858 et ROC-AUC 0,8326991. Les probabilités calculées sur la référence sont identiques au modèle local existant (différence maximale 0).
-- Docker : la nouvelle image allégée a été construite et une prédiction HTTP a réussi dans GitHub Actions. Sur l'ordinateur local, l'import des bibliothèques et la construction étaient anormalement lents ; les essais ont été interrompus et restent à vérifier à nouveau localement.
+- Docker : l'image allégée a été construite et une prédiction HTTP a réussi dans GitHub Actions. Le 2 décembre 2026, l'image a aussi été reconstruite localement et le conteneur a répondu correctement à `/health` et `/predict`. Le démarrage de Docker Desktop a été rétabli en désactivant son composant Model Runner, non utilisé par ce projet.
 
 ## Limites de la recette
 
