@@ -61,13 +61,7 @@ Les prédictions sont enregistrées dans `reports/predictions.csv`. Dans Docker,
 
 Les données sont versionnées avec DVC et vérifiées par empreinte, mais aucun stockage DVC distant n'est configuré. Le monitoring simule une dérive et ne mesure pas une baisse de performance en production, car aucune vérité terrain différée n'est disponible.
 
-## Soutenance
+## Rapport technique
 
-La démonstration peut suivre ce parcours : MLflow → `/docs` FastAPI → prédiction → `reports/drift.html` → tests et CI GitHub Actions. Le rapport technique complet est disponible dans `Rapport_technique_MLOps.pdf`.
-
-**Démarche :** données clients → séparation entraînement/validation/test → comparaison de deux modèles sur la validation → évaluation finale sur le test → suivi MLflow → API Docker → rapport de dérive Evidently.
-
-1. **Pourquoi séparer les données ?** Pour mesurer les performances sur des clients non utilisés pour entraîner le modèle.
-2. **Pourquoi le F1 ?** Il équilibre précision et rappel pour la classe des clients qui partent ; le seuil peut être adapté au coût métier.
-3. **Une dérive signifie-t-elle que le modèle est mauvais ?** Non. Elle signale un changement des données ; il faut aussi obtenir les résultats réels pour mesurer les performances.
+Le rapport complet est disponible dans `Rapport_technique_MLOps.pdf`.
 
